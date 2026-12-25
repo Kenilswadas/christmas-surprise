@@ -1,0 +1,4 @@
+/* Base styles target phones. Larger screens are adjusted here. */
+@media (min-width: 48rem) and (min-height: 32.01rem) {
+  h1 { font-size: 3.5rem; }
+}

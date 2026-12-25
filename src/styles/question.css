@@ -1,0 +1,139 @@
+.question { position: relative; overflow: hidden; grid-template-columns: minmax(0, 1fr); }
+
+.question__card { position: relative; z-index: 1; width: min(100%, 27rem); animation: appear 0.8s ease-out both; }
+.question h2 {
+  font: 400 clamp(1.7rem, 7.5vw, 2.3rem)/1.3 var(--font-display);
+  text-wrap: balance;
+}
+.question h2:focus { outline: none; }
+
+.answers { display: grid; gap: 0.7rem; margin-top: 1.5rem; }
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 1.25rem;
+  font: 700 1.15rem var(--font-body);
+  color: var(--burgundy);
+  text-align: left;
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  border-radius: 1rem;
+  box-shadow: 0 6px 16px rgb(94 18 36 / 0.14);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* Hidden (and untappable) until .is-revealed */
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 1rem;
+  transition: opacity 0.5s, translate 0.5s, visibility 0.5s, scale 0.2s;
+}
+.answer__letter { color: var(--red); }
+.is-revealed .answer { opacity: 1; visibility: visible; translate: 0 0; }
+/* Staggered entrance; scale (press feedback) stays immediate */
+.answer:nth-child(2) { transition-delay: 0.18s, 0.18s, 0.18s, 0s; }
+.answer:nth-child(3) { transition-delay: 0.36s, 0.36s, 0.36s, 0s; }
+.answer:nth-child(4) { transition-delay: 0.54s, 0.54s, 0.54s, 0s; }
+@media (hover: hover) { .answer:hover:enabled { background: #fdf0d2; } }
+.answer:active:enabled { scale: 0.98; }
+.answer:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
+.answer:disabled { cursor: default; }
+
+.answer.is-wrong { color: #fff; background: #c0182f; border-color: #7d0c1d; animation: shake 0.45s ease-in-out; }
+.answer.is-wrong .answer__letter { color: #fff; }
+
+.is-revealed .answer.is-faded { opacity: 0.45; }
+.answer.is-correct {
+  background: linear-gradient(135deg, #fff3c4, #f5cf6d);
+  border-color: #b98a24;
+  box-shadow: 0 0 0 3px rgb(255 214 110 / 0.7), 0 0 28px rgb(232 178 62 / 0.8);
+  animation: glow-pop 0.7s ease-out;
+}
+.answer.is-correct::after { content: '✦'; margin-left: auto; color: var(--red); }
+
+/* Height is reserved so the answers do not jump when a message appears */
+.question__result { min-height: 7rem; margin-top: 1rem; }
+.question__oops { font-weight: 700; font-size: 1.1rem; line-height: 1.5; color: var(--red); text-wrap: balance; }
+.question__right { font: 400 1.6rem var(--font-display); animation: appear 0.5s ease-out both; }
+.question__love {
+  margin-top: 0.25rem;
+  font: 400 clamp(2.2rem, 10vw, 3rem)/1.3 var(--font-display);
+  color: var(--red);
+  text-shadow: 0 0 18px rgb(255 190 90 / 0.8);
+  animation: love 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+/* A warm glow fills the room after the right answer */
+.question::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 65%, rgb(255 190 120 / 0.55), rgb(255 150 170 / 0.18) 45%, transparent 75%);
+  opacity: 0;
+  transition: opacity 1.2s;
+  pointer-events: none;
+}
+.question.is-celebrating::before { opacity: 1; }
+
+.question__celebration { z-index: 2; }
+.burst { position: fixed; width: 0; height: 0; }
+.spark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  background: #e9ad2f;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: spark 1.3s ease-out both;
+}
+/* .burst children are placed at its centre, not at scatter()'s random spot */
+.burst .spark { left: 0 !important; top: 0 !important; animation-delay: 0s !important; animation-duration: 1.3s !important; }
+
+.heart { position: absolute; top: 100% !important; opacity: 0; animation: float-up 4s ease-in infinite; }
+.heart::before { content: '♥'; font-size: 1.5rem; color: #e0527a; }
+.heart:nth-child(3n)::before { font-size: 1rem; color: var(--red); }
+.heart:nth-child(4n)::before { content: '✦'; color: var(--gold); }
+
+/* The celebration is over: drift away into the gifts scene */
+.question.is-leaving { animation: question-leave 0.9s ease-in forwards; }
+@keyframes question-leave { to { opacity: 0; transform: scale(1.04); filter: brightness(1.2); } }
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-9px); }
+  40%, 80% { transform: translateX(9px); }
+}
+@keyframes glow-pop { 40% { scale: 1.05; } }
+@keyframes love { from { opacity: 0; scale: 0.4; } }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(0.2); opacity: 0; } }
+@keyframes float-up {
+  10% { opacity: 0.95; }
+  to { opacity: 0; transform: translate(1.5rem, -100vh) rotate(20deg); }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .question { padding-block: 0.75rem; }
+  .question__card { width: min(100%, 40rem); }
+  .question h2 { font-size: 1.6rem; }
+  .answers { grid-template-columns: 1fr 1fr; margin-top: 0.75rem; }
+  .question__result { min-height: 5.5rem; margin-top: 0.5rem; }
+  .question__love { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question__card, .answer, .answer.is-wrong, .answer.is-correct, .question__right, .question__love { animation: none; }
+  .answer, .question::before { transition: none; }
+  .question.is-leaving { animation: none; opacity: 0; transition: opacity 0.6s; }
+}
+
+/* Smallest phones: keep the question, answers and celebration on one screen */
+@media (max-width: 22.5rem) and (orientation: portrait) {
+  .question { padding-block: 0.75rem; }
+  .question h2 { font-size: 1.5rem; }
+  .answers { gap: 0.5rem; margin-top: 1rem; }
+  .answer { min-height: 3rem; }
+  .question__result { margin-top: 0.5rem; min-height: 5.5rem; }
+  .question__right { font-size: 1.35rem; }
+  .question__love { font-size: 1.9rem; }
+}
