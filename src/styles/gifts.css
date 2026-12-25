@@ -1,0 +1,118 @@
+.gifts { position: relative; overflow: hidden; grid-template-columns: minmax(0, 1fr); align-content: center; row-gap: 1.25rem; }
+
+/* Soft Christmas glow behind the boxes */
+.gifts::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 58%, rgb(255 205 120 / 0.55), rgb(255 160 160 / 0.14) 42%, transparent 72%);
+  pointer-events: none;
+}
+
+.gifts__intro { position: relative; z-index: 1; animation: gifts-in 0.9s ease-out both; transition: opacity 0.5s, visibility 0.5s; }
+.gifts h2 { max-width: 22rem; margin-inline: auto; font: 400 clamp(1.7rem, 7.5vw, 2.4rem)/1.3 var(--font-display); text-wrap: balance; }
+.gifts h2:focus { outline: none; }
+.gifts__hint { max-width: 22rem; margin: 0.75rem auto 0; font-size: 1.05rem; line-height: 1.5; text-wrap: balance; animation: gifts-in 0.8s 0.9s ease-out both; }
+.gifts.is-chosen .gifts__intro { opacity: 0; visibility: hidden; }
+
+.gifts__grid {
+  --gift: min(42vw, 23vh, 12rem);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, var(--gift));
+  justify-content: center;
+  gap: 0.75rem;
+}
+.gift {
+  position: relative;
+  padding: 0.25rem;
+  background: none;
+  border: 0;
+  border-radius: 1.25rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  animation: gifts-in 0.7s ease-out both;
+  transition: opacity 0.55s, visibility 0.55s, scale 0.55s, translate 0.8s ease-in-out;
+}
+.gift:nth-child(1) { animation-delay: 1.1s; }
+.gift:nth-child(2) { animation-delay: 1.25s; }
+.gift:nth-child(3) { animation-delay: 1.4s; }
+.gift:nth-child(4) { animation-delay: 1.55s; }
+.gift:disabled { cursor: default; }
+.gift:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
+.gift:active:enabled { scale: 0.96; }
+.gift__art { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 10px rgb(232 178 62 / 0.45)); }
+.gift::before, .gift::after { content: '✦'; position: absolute; color: var(--gold); pointer-events: none; animation: twinkle 2.4s ease-in-out infinite alternate; }
+.gift::before { top: 2%; right: 6%; }
+.gift::after { bottom: 14%; left: 0; font-size: 0.75rem; animation-delay: -1.2s; }
+
+.gifts.is-chosen .gift:not(.is-chosen) { animation: none; opacity: 0; visibility: hidden; scale: 0.7; }
+.gift.is-chosen { animation: none; }
+.gift.is-moving { translate: var(--tx) var(--ty); scale: 1.35; }
+.gift.is-opening .gift__art { transform-origin: 50% 90%; animation: gift-wiggle 1s ease-in-out both; }
+
+.gifts__stage { position: relative; z-index: 1; justify-self: center; }
+
+/* Gift message: a soft card in the middle of the screen, above the video and the floating hearts */
+.gifts__result {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(100% - 2rem, 32rem);
+  padding: 1.25rem;
+  background: rgb(255 250 240 / 0.93);
+  border: 2px solid var(--gold);
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgb(94 18 36 / 0.3), 0 0 30px rgb(211 165 72 / 0.45);
+  animation: gifts-in 1.2s ease-out both;
+  pointer-events: none;
+}
+.gifts__message {
+  font: 400 clamp(1.3rem, min(5.8vw, 4.8vh), 2rem)/1.55 var(--font-display);
+  color: var(--burgundy);
+  text-wrap: balance;
+  text-shadow: 0 0 8px var(--cream);
+}
+
+/* Still layout (remembered choice, or the video could not load) */
+.gifts.is-still .gifts__grid { grid-template-columns: var(--gift); }
+.gifts.is-still .gift.is-chosen { transition: none; }
+/* Equal rows above and below keep the message in the middle, with the chosen box above it */
+.gifts.is-still { grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); }
+.gifts.is-still .gifts__grid { grid-row: 1; align-self: end; --gift: min(60vw, 28vh, 15rem); }
+.gifts.is-still .gifts__result { position: relative; grid-row: 2; top: auto; left: auto; translate: none; justify-self: center; width: min(100%, 32rem); }
+
+.gifts__magic { z-index: 3; }
+.gifts__magic .heart { opacity: 0; }
+.twinkle { position: absolute; width: 10px; height: 10px; background: var(--gold); opacity: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 3s ease-in-out infinite alternate; }
+
+@keyframes gifts-in { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes twinkle { from { opacity: 0.15; } to { opacity: 1; } }
+@keyframes gift-wiggle {
+  15%, 45% { transform: rotate(-6deg); }
+  30%, 60% { transform: rotate(6deg); }
+  80% { transform: scale(1.08); filter: brightness(1.15) drop-shadow(0 0 30px rgb(255 205 90)); }
+  100% { transform: scale(1.04); filter: brightness(1.25) drop-shadow(0 0 36px rgb(255 205 90)); }
+}
+
+/* Short landscape screens: four boxes in one row */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .gifts { padding-block: 0.75rem; row-gap: 0.75rem; }
+  .gifts h2 { max-width: none; font-size: 1.5rem; }
+  .gifts__hint { max-width: none; margin-top: 0.25rem; }
+  .gifts__grid { --gift: min(21vw, 45vh); grid-template-columns: repeat(4, var(--gift)); }
+  .gifts.is-still .gifts__grid { --gift: min(30vw, 28vh); }
+  .gifts__result { padding-block: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gifts__intro, .gifts__hint, .gift, .gift::before, .gift::after, .gift.is-opening .gift__art, .gifts__result { animation: none; }
+  .gift, .gifts__intro { transition: none; }
+}
+
+/* Same slim padding as the Santa scene, so the video never causes scrolling */
+.gifts { padding-block: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-bottom)); }

@@ -1,0 +1,134 @@
+/* Timeline (seconds): envelope arrives 0-1.1, seal lifts 1.4, flap opens 1.8, paper rises 2.5,
+   letter unfolds 3.5, message 4.2, button 5.2. */
+.letter { position: relative; overflow: hidden; grid-template-columns: minmax(0, 1fr); }
+.letter > :not(.sparkles) { grid-area: 1 / 1; }
+
+/* Gold sparkles, shared with the question scene */
+.sparkles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.letter__sparkles span {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.envelope {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 20rem, 80vh);
+  aspect-ratio: 3 / 2;
+  perspective: 60rem;
+  filter: drop-shadow(0 18px 22px rgb(94 18 36 / 0.3));
+  animation:
+    envelope-in 1.1s cubic-bezier(0.2, 1.2, 0.4, 1) both,
+    envelope-out 0.7s 3.4s ease-in forwards;
+}
+.envelope > * { position: absolute; }
+.envelope__back { inset: 0; background: var(--burgundy); border-radius: 6px; }
+
+.envelope__paper {
+  inset: 8% 6% 6%;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 10%;
+  padding: 10% 9%;
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  animation: paper-out 1s 2.5s ease-in-out forwards;
+}
+.envelope__paper span { height: 3px; border-radius: 2px; background: rgb(94 18 36 / 0.2); }
+.envelope__paper span:last-child { width: 60%; }
+
+.envelope__front { inset: 0; z-index: 2; width: 100%; height: 100%; border-radius: 6px; }
+
+.envelope__flap {
+  inset: 0 0 auto;
+  height: 58%;
+  z-index: 3;
+  transform-origin: top;
+  background: linear-gradient(#7a162b, #b3263e);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  animation: flap-open 0.8s 1.8s ease-in-out forwards;
+}
+
+.envelope__seal {
+  z-index: 4;
+  left: 50%;
+  top: 56%;
+  width: 22%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.3));
+  animation: seal-off 0.5s 1.4s ease-in forwards;
+}
+
+.paper {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 24rem);
+  padding: 1.75rem 1.5rem 2rem;
+  background: linear-gradient(165deg, var(--cream), #f8ecd4);
+  border: 2px solid var(--gold);
+  border-radius: 0.5rem;
+  outline: 1px solid rgb(168 29 51 / 0.45);
+  outline-offset: -9px;
+  box-shadow: 0 20px 45px rgb(94 18 36 / 0.25), 0 0 40px rgb(211 165 72 / 0.4);
+  animation: unfold 0.9s 3.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.paper__holly { width: 5.5rem; }
+.paper__message {
+  margin-top: 0.75rem;
+  font: 600 clamp(1.55rem, 7vw, 1.9rem)/1.5 'Dancing Script', 'Segoe Script', Georgia, serif;
+  text-wrap: balance;
+  animation: ink 1s 4.2s ease-out both;
+}
+.paper .button {
+  max-width: 100%;
+  padding-inline: 1.5rem;
+  box-shadow: 0 8px 24px rgb(168 29 51 / 0.35);
+  animation: appear 0.6s 5.2s ease-out both;
+}
+.paper .button:disabled { cursor: default; }
+
+.letter.is-leaving { animation: scene-leave 0.7s ease-in forwards; }
+
+@keyframes envelope-in { from { opacity: 0; transform: translateY(-45vh) rotate(-14deg) scale(0.4); } }
+@keyframes envelope-out { to { opacity: 0; transform: translateY(35%) scale(0.85); visibility: hidden; } }
+@keyframes seal-off { to { opacity: 0; scale: 1.7; rotate: 25deg; } }
+/* Halfway round, the flap drops behind the paper so the paper can rise in front of it */
+@keyframes flap-open {
+  49% { z-index: 3; }
+  50% { z-index: 0; }
+  to { transform: rotateX(180deg); z-index: 0; }
+}
+@keyframes paper-out { to { transform: translateY(-62%); } }
+@keyframes unfold {
+  from { opacity: 0; visibility: hidden; transform: translateY(-3rem) scale(0.8, 0.15); }
+  35% { opacity: 1; }
+}
+@keyframes ink { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 -10% 0); } }
+/* visibility keeps the button untappable until it can be seen */
+@keyframes appear { from { opacity: 0; visibility: hidden; transform: translateY(12px); } }
+@keyframes scene-leave { to { opacity: 0; transform: translateY(-1.5rem) scale(0.96); } }
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .letter { padding-block: 0.75rem; }
+  .paper { width: min(100%, 34rem); padding-block: 1.25rem; }
+  .paper__holly { width: 4rem; }
+  .paper__message { margin-top: 0.25rem; font-size: 1.5rem; }
+  .paper .button { margin-top: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope, .letter__sparkles { display: none; }
+  .paper, .paper__message, .paper .button { animation: none; }
+  .letter.is-leaving { animation: none; opacity: 0; transition: opacity 0.4s; }
+}
+
+@media (max-width: 22.5rem) {
+  .paper .button { padding-inline: 0.9rem; font-size: 1rem; }
+}

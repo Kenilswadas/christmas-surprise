@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FBF3E4" />
+    <meta name="robots" content="noindex" />
+    <title>A Christmas surprise for you</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Dancing+Script:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="snow" aria-hidden="true"></div>
+
+    <main id="app">
+      <!-- Each scene is a <section data-scene="name">. Add new scenes here. -->
+      <section class="scene welcome" data-scene="welcome" aria-labelledby="welcome-title">
+        <svg class="branch branch--left" viewBox="0 0 160 130" aria-hidden="true">
+          <path d="M0 8Q70 18 138 78" stroke="#2f5141" stroke-width="4" fill="none"/>
+          <path d="M22 11l-4 30M22 11l24-12M48 18l-3 34M48 18l29-10M76 32l-7 33M76 32l32-6M104 50l-7 30M104 50l33-1M138 78l2 22M138 78l20 4" stroke="#2f5141" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path d="M58 24v45M112 56v32" stroke="#d3a548" stroke-width="1.5"/>
+          <circle cx="58" cy="80" r="12" fill="#a81d33"/><circle cx="112" cy="97" r="10" fill="#d3a548"/>
+          <circle cx="54" cy="76" r="3" fill="#fff" opacity=".6"/><circle cx="109" cy="94" r="2.5" fill="#fff" opacity=".7"/>
+        </svg>
+        <svg class="branch branch--right" viewBox="0 0 160 130" aria-hidden="true">
+          <path d="M0 8Q70 18 138 78" stroke="#2f5141" stroke-width="4" fill="none"/>
+          <path d="M22 11l-4 30M22 11l24-12M48 18l-3 34M48 18l29-10M76 32l-7 33M76 32l32-6M104 50l-7 30M104 50l33-1M138 78l2 22M138 78l20 4" stroke="#2f5141" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path d="M58 24v45M112 56v32" stroke="#d3a548" stroke-width="1.5"/>
+          <circle cx="58" cy="80" r="12" fill="#a81d33"/><circle cx="112" cy="97" r="10" fill="#d3a548"/>
+          <circle cx="54" cy="76" r="3" fill="#fff" opacity=".6"/><circle cx="109" cy="94" r="2.5" fill="#fff" opacity=".7"/>
+        </svg>
+        <div class="particles" aria-hidden="true"></div>
+
+        <div class="welcome__content">
+          <svg class="globe" viewBox="0 0 220 250" aria-hidden="true">
+            <defs>
+              <radialGradient id="glass" cx="50%" cy="40%" r="60%">
+                <stop offset="0" stop-color="#fff6cf"/><stop offset=".6" stop-color="#f6dfb4"/><stop offset="1" stop-color="#e9c99a"/>
+              </radialGradient>
+            </defs>
+            <circle cx="110" cy="108" r="100" fill="url(#glass)" stroke="#d3a548" stroke-width="3"/>
+            <path d="M24 159Q65 135 112 153T197 157Q168 208 110 208T24 159Z" fill="#fffaf0"/>
+            <path d="M110 58l30 42h-16l32 40h-20l26 30H58l26-30H64l32-40H80Z" fill="#2f5141"/>
+            <path d="M103 168h14v16h-14Z" fill="#6b3b24"/>
+            <g fill="#a81d33"><circle cx="100" cy="110" r="5"/><circle cx="128" cy="134" r="5"/><circle cx="90" cy="155" r="5"/></g>
+            <g fill="#ffd978"><circle cx="117" cy="88" r="4"/><circle cx="98" cy="134" r="4"/><circle cx="133" cy="161" r="4"/></g>
+            <path class="globe__star" d="M110 31l8 19 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2Z" fill="#f2bd45" stroke="#fffaf0" stroke-width="2"/>
+            <path d="M38 86Q50 40 94 24" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>
+            <path d="M48 196h124l18 38q2 12-10 12H40q-12 0-10-12Z" fill="#8a1a30" stroke="#d3a548" stroke-width="3"/>
+            <path d="M40 222h140" stroke="#d3a548" stroke-width="5"/>
+          </svg>
+
+          <h1 id="welcome-title">Hey, <span data-girl-name>Beautiful</span>!</h1>
+          <p>A little Christmas magic is waiting for you...</p>
+          <button type="button" class="button" id="start-button">Open Your Christmas Magic ❤️</button>
+        </div>
+      </section>
+
+      <section class="scene santa" data-scene="santa-entrance" aria-label="Santa's arrival">
+        <div class="stage">
+          <video class="stage__video" playsinline preload="none" disablepictureinpicture></video>
+          <p class="greeting" role="status" hidden>Ho Ho Ho! 🎅</p>
+          <div class="stage__panel" hidden>
+            <p class="stage__message"></p>
+            <button type="button" class="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene letter" data-scene="letter" aria-label="A letter from Santa">
+        <div class="letter__sparkles sparkles" aria-hidden="true"></div>
+
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope__back"></div>
+          <div class="envelope__paper"><span></span><span></span><span></span></div>
+          <svg class="envelope__front" viewBox="0 0 300 200" preserveAspectRatio="none">
+            <path d="M0 0L150 112L0 200Z" fill="#8a1a30"/>
+            <path d="M300 0L150 112L300 200Z" fill="#8a1a30"/>
+            <path d="M0 200L150 92L300 200Z" fill="#9c2036"/>
+            <path d="M0 200L150 92L300 200" fill="none" stroke="#d3a548" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="envelope__flap"></div>
+          <svg class="envelope__seal" viewBox="0 0 64 64">
+            <path d="M32 3c7 0 9 5 15 7s11 3 12 10-1 9-1 13 4 8 0 14-9 5-13 8-6 7-13 6-8-4-13-6-11-1-13-8 1-9 1-13-5-9-1-15 8-4 12-7 7-9 14-9Z" fill="#c79433"/>
+            <circle cx="32" cy="32" r="20" fill="none" stroke="#fbe3a2" stroke-width="2"/>
+            <path d="M32 18l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" fill="#fff3cf"/>
+          </svg>
+        </div>
+
+        <article class="paper">
+          <svg class="paper__holly" viewBox="0 0 90 44" aria-hidden="true">
+            <path d="M43 24Q30 2 4 10q8 4 6 12 10-2 12 8 10-6 21-6Z M47 24Q60 2 86 10q-8 4-6 12-10-2-12 8-10-6-21-6Z" fill="#2f5141"/>
+            <g fill="#a81d33"><circle cx="45" cy="20" r="6"/><circle cx="39" cy="30" r="6"/><circle cx="51" cy="30" r="6"/></g>
+          </svg>
+          <p class="paper__message">Before we continue our Christmas magic, I have one little question for you...</p>
+          <button type="button" class="button paper__button">Read My Question ❤️</button>
+        </article>
+      </section>
+
+      <section class="scene question" data-scene="question" aria-labelledby="question-title">
+        <div class="question__celebration sparkles" aria-hidden="true"></div>
+
+        <div class="question__card">
+          <h2 id="question-title" tabindex="-1">Who was your Santa when you were a little child?</h2>
+
+          <div class="answers" role="group" aria-labelledby="question-title">
+            <button type="button" class="answer" data-answer="parents"><span class="answer__letter">A.</span> Parents</button>
+            <button type="button" class="answer" data-answer="friends"><span class="answer__letter">B.</span> Friends</button>
+            <button type="button" class="answer" data-answer="others"><span class="answer__letter">C.</span> Others</button>
+            <button type="button" class="answer" data-answer="teachers"><span class="answer__letter">D.</span> Teachers</button>
+          </div>
+
+          <div class="question__result" role="status">
+            <p class="question__oops" hidden>Oops! That's not quite right. Try again ❤️</p>
+            <p class="question__right" hidden>That's right! 🩷</p>
+            <p class="question__love" hidden>Mummy &amp; Papa 🩷</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene gifts" data-scene="gifts" aria-labelledby="gifts-title">
+        <div class="gifts__magic sparkles" aria-hidden="true"></div>
+
+        <div class="gifts__intro">
+          <h2 id="gifts-title" tabindex="-1">Santa has something special for you! 🎅</h2>
+          <p class="gifts__hint">Choose one special gift to discover your Christmas surprise... ❤️</p>
+        </div>
+
+        <div class="gifts__grid" role="group" aria-label="Choose one gift"></div>
+
+        <div class="stage gifts__stage" hidden>
+          <video class="stage__video" playsinline preload="auto" disablepictureinpicture aria-label="Your gift opening"></video>
+          <div class="stage__panel" hidden>
+            <button type="button" class="button">Tap to open your gift ✨</button>
+          </div>
+        </div>
+
+        <div class="gifts__result" role="status" hidden>
+          <p class="gifts__message"></p>
+        </div>
+      </section>
+
+      <section class="scene final" data-scene="final" aria-labelledby="final-title">
+        <video class="final__video" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+        <div class="final__snow" aria-hidden="true"></div>
+        <div class="final__magic sparkles" aria-hidden="true"></div>
+        <div class="final__content">
+          <h2 id="final-title" tabindex="-1">Thank You for being part of this little Christmas magic! ❤️</h2>
+          <p class="final__merry">Merry Christmas, <span data-girl-name>Beautiful</span>! 🎄❤️</p>
+          <button type="button" class="button">Welcome ❤️</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
